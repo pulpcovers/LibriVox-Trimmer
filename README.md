@@ -4,9 +4,11 @@ A Windows-first desktop app for reviewing and trimming LibriVox audiobook
 chapters. It analyses chapter openings and endings, suggests cut points, and
 exports approved MP3 intervals without re-encoding.
 
-Current version: 0.8.0 (beta), with an unsigned per-user Windows installer and a
-portable ZIP. Narrator hints, fresh transcription, metadata normalization, and
-delayed waveform recentering are included in this version.
+Current version: 0.8.1 (beta), with an unsigned per-user Windows installer and a
+portable ZIP. This release adds complete intro finalization after reader-credit
+checks, safer outro pause margins, and recovery for projects with unsupported
+analysis settings. It also includes narrator hints, fresh transcription,
+metadata normalization, and delayed waveform recentering.
 
 ## Highlights
 
@@ -36,8 +38,8 @@ titles, MP3 tags, and exported filenames are not rewritten.
 
 ## Windows Beta Download
 
-Download the Windows installer from [GitHub Releases](https://github.com/pulpcovers/LibriVox-Trimmer/releases/tag/v0.8.0)
-and run **LibriVox-Trimmer-0.8.0-windows-setup.exe**. It installs for your account
+Download the Windows installer from [GitHub Releases](https://github.com/pulpcovers/LibriVox-Trimmer/releases/tag/v0.8.1)
+and run **LibriVox-Trimmer-0.8.1-windows-setup.exe**. It installs for your account
 without administrator rights and adds a Start-menu shortcut.
 
 Alternatively, extract the entire portable ZIP and run **LibriVox Trimmer.exe**
@@ -48,7 +50,7 @@ model downloads on first analysis.
 This beta is unsigned, so Windows may show an unknown-publisher or SmartScreen warning.
 Only proceed after checking that the download came from this repository's release.
 A SHA-256 checksum file is provided alongside the ZIP. In PowerShell, use
-`Get-FileHash .\LibriVox-Trimmer-0.8.0-windows-setup.exe -Algorithm SHA256` to compare
+`Get-FileHash .\LibriVox-Trimmer-0.8.1-windows-setup.exe -Algorithm SHA256` to compare
 the installer with its matching checksum file. The portable ZIP has its own checksum.
 
 ## Install and Test on Windows
@@ -177,7 +179,7 @@ that number was recognized; missing or conflicting evidence keeps the warning.
 If focused, catalog-matched title speech overlaps an earlier heading timestamp,
 the app keeps that speech for finalization rather than truncating it at the
 questionable heading. The same bounded recovery and pause checks still apply.
-This improvement is newer than the published 0.8.0 installer.
+These intro-finalization improvements are included in the 0.8.1 beta release.
 
 ### Preview and Export
 
@@ -215,7 +217,7 @@ precision, so listen to uncertain transitions. The app recognizes spoken endings
 near a chapter's end. Current source builds keep a 150 ms margin inside an
 aligned outro pause, including when a transcript places the marker near the
 pause's start; they do not move the cut to the exact speech onset. This margin
-fix is newer than the published 0.8.0 installer. Recognized endings include phrases
+fix is included in the 0.8.1 beta release. Recognized endings include phrases
 such as "End of Chapter 3" or "End of Part XX" near the end of a track; generic
 phrases such as "The End" are not used as cut markers.
 
@@ -266,8 +268,7 @@ the hotwords when used. Hints may invent or bias words; the existing credit-cue
 and pause checks still apply. A development comparison across 13 narrators found
 fewer intro warnings with hints enabled, but this is not a measured accuracy rate
 or a guarantee of safe cuts. The option remains experimental, as its tooltip
-notes. It is available in the current source,
-and in the 0.8.0 beta installer and portable ZIP.
+notes. It is available in the 0.8.1 beta installer and portable ZIP.
 
 ## Projects
 
@@ -277,7 +278,7 @@ options that were ignored; supported settings and saved chapter cuts still load.
 Unknown analysis options are preserved on later saves. If saved analysis settings
 are invalid, current preferences are used instead, with a warning. Invalid project
 structure or unsafe file paths still prevent opening. This compatibility recovery
-is newer than the published 0.8.0 installer.
+is included in the 0.8.1 beta release.
 
 Use **Project > Save Project** to create a `.lvproj` manifest containing chapter
 locations, audio metadata, and the selected keep ranges. Reopen that file with
@@ -298,7 +299,7 @@ portable ZIP, and checksum files, without publishing a release. Publishing is an
 explicit choice restricted to the default branch and an unused version/tag.
 See [the Windows build guide](packaging/README.md) for the controls and safeguards.
 
-The 0.8.0 release includes the installer and portable ZIP. Unsigned installers
+The 0.8.1 beta release includes the installer and portable ZIP. Unsigned installers
 may still trigger Windows warnings.
 
 ## Roadmap
